@@ -122,6 +122,7 @@ raw_json = answer
 
 # print(raw_json)
 
+# job=JobDesc.model_validate_json(answer) --> directly this can be written saving all these lines
 import json
 job_data = json.loads(raw_json)
 job = JobDesc(**job_data)
@@ -286,7 +287,8 @@ for file_path in resume_folder.iterdir():
     all_results.append({
         "name" : parsed_resume.name,
         "score" : result.score,
-        "details" : result.details
+        "details" : result.details,
+        "file_path":str(file_path)
     })
 all_results.sort(
     key=lambda candidate: candidate["score"],
@@ -299,11 +301,13 @@ print("TOP 2 Candidates")
 for candidate in top_2:
     print(candidate["name"],"-",candidate["score"],"%")
     print(candidate["details"])
+    print(candidate["file_path"])
 
 print("LOWEST 2 Candidates")
 for candidate in worst_2:
     print(candidate["name"],"-",candidate["score"],"%")
     print(candidate["details"])
+    print(candidate["file_path"])
 
 
 
